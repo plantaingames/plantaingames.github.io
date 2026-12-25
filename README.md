@@ -6,6 +6,7 @@ Static site for GitHub Pages: https://plantaingames.github.io
 
 - `index.html`: home page
 - `little-christmas-band/`: the game's page (share this link), with `privacy/` for Google Play
+- `play/`: the page to share while we give the game out ourselves; `download/` (people get this link from the form) and `review/` (the stars in the game open it). The three links are in `settings.js`
 - `press/`: press kit, downloads in `press/files/`
 - `404.html`: page not found
 - `style.css`: colours are the variables at the top
