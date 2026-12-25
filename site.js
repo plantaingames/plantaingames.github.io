@@ -2,52 +2,23 @@
   const set = window.PLANTAIN, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- the big buttons: tester email now, stores when settings.js has a link
+  // ---------- the big buttons: the page for testers now, stores when settings.js has a link
   const stores = [set.googlePlay && ['Get it on Google Play', set.googlePlay], set.appStore && ['Get it on the App Store', set.appStore]].filter(Boolean);
   if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) stores.reverse();
   const mail = (subject, body = '') => `mailto:${set.email}?subject=${encodeURIComponent(subject)}${body && '&body=' + encodeURIComponent(body)}`;
   const tester = mail('I want to test The Little Christmas Band', 'Hello Plantain Games!\n\nI would like to test the game.\n\nThe Gmail address I use in the Play Store:\nMy Android phone:\n');
-  const open = !stores[0] && !!set.getForm;               // we share the game ourselves
   $$('[data-cta]').forEach(a => {
     const small = a.classList.contains('small');
-    a.href = stores[0]?.[1] || (open ? '/play/' : tester);
-    a.textContent = stores[0] ? (small ? 'Get the game' : stores[0][0]) : open ? 'Get the game' : (small ? 'Be a tester' : 'Become a tester');
+    a.href = stores[0]?.[1] || '/play/';
+    a.textContent = stores[0] ? (small ? 'Get the game' : stores[0][0]) : (small ? 'Be a tester' : 'Become a tester');
   });
-  $$('[data-open]').forEach(e => e.hidden = !open);       // words for the days we share it, and for before
-  $$('[data-waiting]').forEach(e => e.hidden = open);
   $$('[data-cta-note]').forEach(p => {
     if (stores[1]) p.innerHTML = `<a href="${stores[1][1]}">${stores[1][0]}</a>`;
     else if (stores[0]) p.textContent = 'Free. No ads.';
-    else if (open) p.textContent = 'Free, for Android phones. Our Christmas gift to you.';
   });
 
-  // ---------- /play/: the form that gives people the game, and the game itself
-  const ask = mail('Please send me The Little Christmas Band', 'Hello Plantain Games!\n\nI would like to play the game. I am 18 or older.\n\nThe Gmail address I use on Google Play:\n\nSend me news from Plantain Games (yes or no):\n');
-  $$('[data-get]').forEach(a => { a.href = set.getForm || ask; if (!set.getForm) a.textContent = 'Ask for the game'; });
-  $$('[data-file]').forEach(a => { if (set.gameFile) a.href = set.gameFile; else { a.href = mail('The download is not there yet'); a.textContent = 'Coming soon'; } });
-
-  // ---------- /play/review/: passes the star from the game on to the survey, already chosen
-  const rate = $('.rate');
-  if (rate) {
-    const survey = n => {
-      if (!set.reviewForm) return '';
-      const u = new URL(set.reviewForm);
-      const star = [...u.searchParams].find(([k, v]) => k.startsWith('entry.') && /^[1-5]$/.test(v));
-      if (star) u.searchParams.set(star[0], n);
-      return u.href;
-    };
-    const go = n => {
-      $$('button', rate).forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i + 1 === n); });
-      const to = survey(n), link = $('.go');
-      $('.say').textContent = to ? 'Our survey opens now. Tap Submit there!' : 'Thank you! Tell us more in an email, if you like.';
-      link.href = to || mail(`${n} of 5 stars for The Little Christmas Band`); link.textContent = to ? 'Open the survey' : 'Write to us'; link.hidden = false;
-      if (to) location.replace(to);
-    };
-    $$('button', rate).forEach((b, i) => b.addEventListener('click', () => go(i + 1)));
-    const n = +new URLSearchParams(location.search).get('stars');
-    if (n >= 1 && n <= 5 && n % 1 === 0) go(n);
-  }
-  $$('[data-mail]').forEach(a => { a.href = mail('Hello Plantain Games'); if (a.dataset.mail === 'show') a.textContent = set.email; });
+  // ---------- /play/: the form for testers, an email as long as there is no form, the store when the game is out
+  $$('[data-join]').forEach(a => { a.href = stores[0]?.[1] || set.testerForm || tester; if (stores[0]) a.textContent = stores[0][0]; });
 
   // ---------- squash and bounce, as in the game
   $$('.btn').forEach(b => {

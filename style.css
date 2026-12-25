@@ -142,16 +142,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 .song b.long { font-size: 7.6cqw; top: 19%; width: 48%; }
 
-/* sharing the game: /play/ */
+/* the page for testers: /play/ */
 .film { width: min(100%, 940px); margin: 0 auto; border-radius: 26px; overflow: hidden; background: #1c2f8f; box-shadow: 0 24px 44px rgba(50, 0, 5, .45); }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 576; }
 .steps { padding-left: 1.3em; }
 .steps li { margin-bottom: .7em; padding-left: .3em; }
-.rate { display: flex; justify-content: center; gap: clamp(4px, 2vw, 16px); margin: 26px 0 30px; }
-.rate button { width: clamp(54px, 15vw, 96px); padding: 4px; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
-.rate button:hover { transform: scale(1.1) rotate(-4deg); }
-.rate img { width: 100%; filter: grayscale(1) opacity(.35); }
-.rate .on img { filter: none; }
 
 /* pages to read */
 .text { max-width: 780px; }
