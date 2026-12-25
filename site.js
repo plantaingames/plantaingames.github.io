@@ -14,7 +14,7 @@
   });
   $$('[data-cta-note]').forEach(p => {
     if (stores[1]) p.innerHTML = `<a href="${stores[1][1]}">${stores[1][0]}</a>`;
-    else if (stores[0]) p.textContent = 'Buy it once. No ads.';
+    else if (stores[0]) p.textContent = 'Free. No ads.';
   });
   $$('[data-mail]').forEach(a => { a.href = mail('Hello Plantain Games'); if (a.dataset.mail === 'show') a.textContent = set.email; });
 
